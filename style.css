@@ -1,0 +1,209 @@
+/* 기본 초기화 및 화면 설정 */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #774310; /* 배경색: 짙은 갈색 톤 */
+  overflow: hidden; /* 스크롤 방지 */
+}
+
+/* 모든 이미지 혹은 특정 클래스의 이미지 드래그 방지 */
+img {
+  -webkit-user-drag: none;  /* Safari, Chrome 기반 브라우저 */
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-select: none;        /* 텍스트 및 이미지 선택 방지 */
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+/* 전체 컨테이너: 모든 요소를 화면 바닥에 고정 */
+.building-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+/* 공통 레이어 스타일 */
+.layer {
+  position: absolute;
+  bottom: 0; /* 모든 요소를 바닥에 밀착 */
+  display: flex;
+}
+
+/* 0. 빛나는 달 (최하단 배치) */
+.moon-glowing-sphere {
+  top: -60%; /* 요청하신 상단에서 10% 지점 설정 */
+  left: 50%;
+  transform: translateX(-50%); /* 정확한 수평 중앙 정렬 */
+  width: 115%; /* 요청하신 가로 30vw 크기 */
+  height: auto;
+  display: block;
+  z-index: 0; /* 모든 요소보다 아래에 위치하도록 설정 */
+  bottom: auto; /* bottom: 0;을 top으로 변경하기 위해 해제 */
+}
+
+.moon-image {
+  width: 100%;
+  height: auto;
+}
+
+/* 1. 배경 벽 (왼쪽 + 오른쪽 합쳐서 가로 100% 차지) */
+.wall-background {
+  left: 0;
+  width: 100%;
+  z-index: 1; /* 달보다 위에 위치 */
+}
+
+.wall-part {
+  width: 50%; /* 각각 50%씩 차지하여 전체 100% 구성 */
+  height: auto;
+  display: block;
+}
+
+/* NEW: 1.5 초록 유자 (바텀 밀착, 왼쪽 부분이 화면 오른쪽 끝에 위치) */
+.yuja-green {
+  right: -50%;       /* 이미지 너비의 절반만큼 오른쪽에 위치시켜 왼쪽 부분만 보이게 함 (너비 100% 가정 시) */
+  bottom: 0;          /* 바닥에 밀착 */
+  width: 100%;        /* 너비를 100%로 설정하여 부모 요소 크기에 맞춤 (필요 시 조절 가능) */
+  z-index: 1;         /* 벽(1)과 동일하게 설정하되 HTML 순서로 조정 */
+  display: block;
+}
+
+.green-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 2. 중앙 정면 입구 (가로 35vw 차지 및 레이어 최상단 배치) */
+.front-door {
+  left: 50%;
+  transform: translateX(-50%); /* 정확한 수평 중앙 정렬 */
+  width: 35vw; /* 요청하신 가로 35vw 크기 */
+  z-index: 2; /* 벽보다 앞에 위치하도록 설정 */
+}
+
+.door-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 2.5 무표정 유자 */
+.yuja-idle {
+  right: 0;           /* 오른쪽에 밀착 */
+  bottom: 0;          /* 바닥에 밀착 */
+  width: 13%;         /* 요청하신 이미지 크기 30% */
+  z-index: 2;         /* 가로등(3)보다 낮은 레이어 순서 */
+  display: block;
+}
+
+.idle-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 3. 가로등 (오른쪽에서 12% 지점 및 최상단 배치) */
+.gas-lamp {
+  right: 12%; /* 요청하신 오른쪽에서 12% 지점 설정 */
+  transform: translateX(50%); /* 이미지 중앙을 기준으로 배치 */
+  width: 4vw; /* 요청하신 가로 4vw 크기 */
+  z-index: 3; /* 벽과 정문보다 앞에 위치 설정 */
+}
+
+.lamp-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 4. 유자 벨보이 캐릭터 (왼쪽에서 38% 지점 및 최상단 배치) */
+.yuja-bellboy {
+  left: 38%; /* 요청하신 왼쪽에서 38% 지점 설정 */
+  transform: translateX(-50%); /* 이미지 중앙을 기준으로 배치 */
+  width: 17vw; /* 요청하신 가로 17vw 크기 */
+  z-index: 4; /* 모든 요소보다 앞에 위치하도록 설정 (벽, 정문, 가로등, 달 앞) */
+}
+
+.yuja-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 4.5 점프하는 유자 */
+.yuja-jump {
+  top: 16%; /* 요청하신 상단에서 10% 지점 설정 */
+  right: 33%; /* 요청하신 오른쪽에서 30% 지점 설정 */
+  width: 8vw; /* 요청하신 가로 30vw 크기 */
+  height: auto;
+  display: block;
+  z-index: 5; /* 지배인(4)보다 위, 햇빛(6)보다 아래 */
+  bottom: auto; /* bottom: 0; 상속 해제 */
+  transform: none; /* 중앙 정렬 transform 해제 */
+}
+
+.jump-image {
+  width: 100%;
+  height: auto;
+}
+
+/* 5. 햇빛 효과 (최상단 배치) */
+.sunlight {
+  top: -80%; /* 요청하신 상단에서 10% 지점 설정 */
+  left: 50%;
+  transform: translateX(-50%); /* 수평 중앙 정렬 */
+  width: 200%;
+  height: auto;
+  display: block;
+  z-index: 6; /* 벽, 정문, 가로등, 지배인, 해보다 위에 위치 */
+  bottom: auto; /* bottom: 0; 상속 해제 */
+  pointer-events: none; /* 최상단 레이어이므로 아래 요소 클릭 방해 금지 */
+}
+
+.sunlight-image {
+  width: 100%;
+  height: auto;
+  opacity: 1; 
+}
+
+/* 6. 초대장 오버레이 설정 (화면 전체를 꽉 채우도록 보강) */
+.invitation-overlay {
+  position: fixed;      /* 브라우저 창(Viewport) 기준 고정 */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  inset: 0;             /* 상하좌우 0으로 밀착 (최신 브라우저 지원) */
+  width: 100vw;         /* 뷰포트 너비 100% */
+  height: 100vh;        /* 뷰포트 높이 100% */
+  background-color: rgba(0, 0, 0, 0.5); /* 검정색 투명도 30% */
+  
+  display: flex;
+  justify-content: center; /* 이미지 가로 중앙 */
+  align-items: center;     /* 이미지 세로 중앙 */
+  
+  z-index: 9999;        /* 다른 모든 요소(햇빛, 캐릭터 등)보다 압도적으로 높게 설정 */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  pointer-events: none; /* 호버 전에는 클릭 방해 금지 */
+}
+
+/* 초대장 이미지 크기 유지 */
+.invitation-img {
+  width: 60%;           /* 화면 가로의 70% 차지 */
+  max-width: 1200px;    /* 너무 커지는 것 방지 (선택 사항) */
+  height: auto;
+}
+
+/* 7. 호버 로직 유지 */
+.yuja-bellboy:hover ~ .invitation-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; /* 호버되어 나타났을 때는 오버레이 영역이 클릭을 받도록 설정 */
+}

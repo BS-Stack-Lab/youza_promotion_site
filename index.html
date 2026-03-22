@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOU'ZA - 유자씨네 여관</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+</head>
+<script>
+  /**
+   * 유자씨네 여관 - 이미지 보호 및 사용자 조작 제한 스크립트
+   * 보안과 유지보수를 고려하여 문서 전체 레벨에서 이벤트를 캡처합니다.
+   */
+
+  // 1. 문서 전체에서 마우스 오른쪽 클릭 방지 (이미지 저장 방지)
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.nodeName === 'IMG') {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // 2. 문서 전체에서 이미지 드래그 방지
+  document.addEventListener('dragstart', function (e) {
+    if (e.target.nodeName === 'IMG') {
+      e.preventDefault();
+    }
+  }, { capture: true });
+
+  // 3. (추가 보안) 터치 디바이스에서 길게 눌러서 이미지 저장하는 메뉴 방지
+  document.addEventListener('touchstart', function (e) {
+    if (e.target.nodeName === 'IMG') {
+      // 필요한 경우 주석 해제하여 사용 (모바일 롱탭 방지)
+      // e.preventDefault(); 
+    }
+  }, { passive: false });
+</script>
+<body>
+    <!-- 추후 작업 예정
+  <header class="header">
+    <div class="header-container">
+      <div class="logo">
+        <svg width="115" height="24" viewBox="0 0 115 24" fill="#FFD029">
+          <rect width="115" height="24" rx="2" />
+        </svg>
+      </div>
+      <nav class="nav-bar">
+        <a href="#">STORY</a>
+        <a href="#">FIND US</a>
+        <a href="#">INFO</a>
+      </nav>
+      <div class="login-area">
+        <a href="#" class="login-btn">LOGIN</a>
+      </div>
+    </div>
+  </header> -->
+
+    <main class="main-visual background">
+      <div class="building-wrapper">
+        <div class="layer moon-glowing-sphere">
+          <img src="images/해.png" alt="빛나는 달" class="moon-image">
+        </div>
+
+        <div class="layer wall-background">
+            <img src="images/왼쪽_벽.png" alt="왼쪽 벽" class="wall-part">
+            <img src="images/오른쪽_벽.png" alt="오른쪽 벽" class="wall-part">
+        </div>
+
+        <div class="layer yuja-green">
+          <img src="images/초록_유자.png" alt="초록 유자" class="green-image">
+        </div>
+
+        <div class="layer front-door">
+            <img src="images/정면.png" alt="정면 입구" class="door-image">
+        </div>
+
+        <div class="layer gas-lamp">
+            <img src="images/가로등.png" alt="가로등" class="lamp-image">
+        </div>
+
+        <div class="layer yuja-idle">
+          <img src="images/무표정_유자.png" alt="무표정 유자" class="idle-image">
+        </div>
+
+        <div class="layer yuja-bellboy">
+          <img src="images/여관_지배인.png" alt="유자 지배인" class="yuja-image">
+        </div>
+
+        <div class="invitation-overlay">
+          <img src="images/유자에서 온 초대장.png" alt="유자 초대의 글" class="invitation-img">
+        </div>
+
+        <div class="layer yuja-jump">
+          <img src="images/신난_유자.png" alt="점프하는 유자" class="jump-image">
+      </div>
+
+        <div class="layer dark-glowing-effect">
+          <img src="images/햇빛.png" alt="어두운 빛 효과" class="effect-image">
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 유자씨네 여관. All rights reserved.</p>
+    </footer>
+</body>
+</html>
